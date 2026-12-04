@@ -8,21 +8,22 @@ on:
     - cron: "0 6 * * 1"          # weekly: new advisories arrive without a code change
 permissions:
   contents: read                 # least privilege for the job token
+  pull-requests: read             # Gitleaks reads commits on pull requests
 jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4        # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262    # v4.4.0
         with:
           fetch-depth: 0                             # full history for Gitleaks
-      - uses: actions/setup-node@v4      # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci                                  # installs exactly the lockfile
 
       - name: Secrets (Gitleaks), any finding fails
-        uses: gitleaks/gitleaks-action@v2  # v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7  # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
