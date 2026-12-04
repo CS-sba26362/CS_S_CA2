@@ -10,9 +10,9 @@ const USERS = {                           // seeded test accounts, never real cr
 // [who, method, path, expected status], written from your access-control
 // POLICY, not read off the code. Record 1 belongs to staff_a.
 const MATRIX = [
-  ['anon',    'get', '/records/1', 302],
-  ['staff_b', 'get', '/records/1', 403],
-  ['staff_a', 'get', '/records/1', 200],
+  ['anon',    'get', '/claim/1', 401],
+  ['staff_b', 'get', '/claim/1', 404],
+  ['staff_a', 'get', '/claim/1', 200],
 ];
 
 async function agentFor(who) {
