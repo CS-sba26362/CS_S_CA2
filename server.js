@@ -123,14 +123,7 @@ app.get('/admin/users', (req, res) => {
   res.render('admin', { users: rows });
 });
 
-// Fixed Code 03
-app.get('/go', (req, res) => {
-  const check_next = req.query.next;
-  if (typeof check_next != 'string' || !check_next.startsWith('/') || check_next.includes('//')) {
-    return res.redirect('/');
-  }
-  return res.redirect(req.query.next);
-});
+app.get('/go', (req, res) => res.redirect(req.query.next || '/'));
 
 app.get('/debug/config', (req, res) =>
   res.json({ jwtSecret: JWT_SECRET, db: path.join(__dirname, 'expenses.db'), node: process.version }));
