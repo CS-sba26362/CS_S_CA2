@@ -68,16 +68,9 @@ app.post('/login', (req, res) => {
 
 app.get('/logout', (req, res) => { res.clearCookie('token'); res.redirect('/login'); });
 
-// Fixed Code 02
 app.get('/claim/:id', (req, res) => {
-  const u = currentUser(req);
-  if (!u) return res.status(401).send('Not Authorised');
-
-  const row = db.prepare(
-    'SELECT * FROM claims WHERE id = ? AND user_id = ?'
-     ).get(req.params.id, u.uid);
-
-  if (!row) return res.status(404).send('Not Found');
+  const row = db.prepare('SELECT * FROM claims WHERE id = ?').get(req.params.id);
+  if (!row) return res.status(404).send('Not found');
   res.render('claim', { c: row });
 });
 
