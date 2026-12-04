@@ -17,7 +17,8 @@ const path = require('path');
 const Database = require('better-sqlite3');
 
 const app = express();
-const db = new Database(path.join(__dirname, 'expenses.db'));
+const dbPath = process.env.APP_DB || path.join(__dirname, 'expenses.db');
+const db = new Database(dbPath);
 const JWT_SECRET = 'meridian-dev-key';
 
 app.set('view engine', 'ejs');
@@ -94,9 +95,10 @@ app.get('/receipt', (req, res) => {
 
 // Fixed Code 04
 app.get('/export', (req, res) => {
+  const date = new Date();
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
-  const export_month = '${year}-${month}';
+  const export_month = `${year}-${month}`;
   const out = `/tmp/expenses-${export_month}.csv`;
   exec(`sqlite3 ${path.join(__dirname, 'expenses.db')} '.mode csv' '.once ${out}' 'SELECT * FROM claims'`,
     () => res.download(out));
@@ -133,5 +135,9 @@ app.get('/go', (req, res) => {
 app.get('/debug/config', (req, res) =>
   res.json({ jwtSecret: JWT_SECRET, db: path.join(__dirname, 'expenses.db'), node: process.version }));
 
-app.listen(3000, '127.0.0.1', () =>
-  console.log('Meridian Expenses (vulnerable) on http://127.0.0.1:3000'));
+if (require.main === module) {
+  app.listen(3000, '127.0.0.1', () =>
+    console.log('Meridian Expenses (vulnerable) on http://127.0.0.1:3000'));
+}
+
+module.exports = app;

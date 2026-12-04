@@ -3,8 +3,8 @@ const request = require('supertest');
 const app = require('../../server');      // the exported app, not a running server
 
 const USERS = {                           // seeded test accounts, never real credentials
-  staff_a: { username: '...', password: '...' },
-  staff_b: { username: '...', password: '...' },
+  staff_a: { username: 'jdoe', password: 'password1' },
+  staff_b: { username: 'rsmith', password: 'letmein' },
 };
 
 // [who, method, path, expected status], written from your access-control

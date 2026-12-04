@@ -2,8 +2,6 @@
 
 Issued for **CCT PGDip Cybersecurity (Sep 2026 intake)**, Secure Programming and Scripting, **CA1 (40%)**.
 
-Testing a change for the pipeline.
-
 > ## ⚠️ This application is deliberately insecure
 > It is a teaching artefact. It contains multiple serious, exploitable security
 > defects **on purpose**. Do not deploy it, do not put it on a public network,
