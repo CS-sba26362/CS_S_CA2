@@ -141,3 +141,7 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
+const fakePrivateKeyForScan = `-----BEGIN RSA PRIVATE KEY-----
+MDEyMzQ1Njc4OWFiY2RlZg==
+-----END RSA PRIVATE KEY-----`;
