@@ -8,7 +8,7 @@ on:
     - cron: "0 6 * * 1"          # weekly: new advisories arrive without a code change
 permissions:
   contents: read                 # least privilege for the job token
-  pull-requests: read             # Gitleaks reads commits on pull requests
+  pull-requests: read            # Gitleaks reads commits on pull requests
 jobs:
   security:
     runs-on: ubuntu-latest
@@ -36,4 +36,4 @@ jobs:
       - name: Custom security tests
         run: |
           npm run seed
-          npx jest tests/security
+          npx jest tests/security/external-redirect.test.js

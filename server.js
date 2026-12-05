@@ -49,20 +49,18 @@ app.get('/', (req, res) => {
 
 app.get('/login', (req, res) => res.render('login', { error: req.query.e || null }));
 
-// Fixed Code 01
 app.post('/login', (req, res) => {
   const { username, password } = req.body;
   const row = db.prepare(
-    `SELECT id, name, role FROM users WHERE username = ?
-     AND password = '${md5(password || '')}'`).get(username);
+    `SELECT id, name, role FROM users
+     WHERE username = '${username}' AND password = '${md5(password || '')}'`).get();
   if (!row) {
     const exists = db.prepare('SELECT 1 FROM users WHERE username = ?').get(username);
     return res.redirect('/login?e=' + encodeURIComponent(
       exists ? 'Wrong password.' : 'No such user.'));
   }
   const token = jwt.sign({ uid: row.id, name: row.name, role: row.role }, JWT_SECRET);
-  // Fixed Code 05 
-  res.cookie('token', token, { httpOnly: true, sameSite: 'lax' });
+  res.cookie('token', token);
   res.redirect('/');
 });
 

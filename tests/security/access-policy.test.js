@@ -7,8 +7,8 @@ const USERS = {                           // seeded test accounts, never real cr
   staff_b: { username: 'rsmith', password: 'letmein' },
 };
 
-// [who, method, path, expected status], written from your access-control
-// POLICY, not read off the code. Record 1 belongs to staff_a.
+// [who, method, path, expected status]
+// Record 1 belongs to staff_a.
 const MATRIX = [
   ['anon',    'get', '/claim/1', 401],
   ['staff_b', 'get', '/claim/1', 404],
