@@ -36,4 +36,4 @@ jobs:
       - name: Custom security tests
         run: |
           npm run seed
-          npx jest tests/security/external-redirect.test.js
+          npx jest tests/security
