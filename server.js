@@ -141,7 +141,3 @@ if (require.main === module) {
 }
 
 module.exports = app;
-
-function lintProbe(expression) {
-  return eval(expression);
-}
