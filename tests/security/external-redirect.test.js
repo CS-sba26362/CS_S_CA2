@@ -2,7 +2,8 @@
 const request = require('supertest');
 const app = require('../../server');
 
-//[next, expected path] 
+// [next, expected path]
+// An external site should redirect to /
 const MATRIX = [
   ['/claim/1', '/claim/1'],
   ['/login', '/login'],
